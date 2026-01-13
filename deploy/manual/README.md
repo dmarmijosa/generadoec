@@ -1,6 +1,6 @@
 # Despliegue manual con Docker + Cloudflared
 
-Este paquete permite desplegar la aplicación sin Kubernetes/ArgoCD, usando solo Docker. Si deseas publicar con Cloudflare Tunnel, gestiona el túnel por fuera de este compose.
+Este paquete permite desplegar la aplicación sin orquestadores, usando solo Docker. Si deseas publicar con Cloudflare Tunnel, gestiona el túnel por fuera de este compose.
 
 Dominios objetivos: generadorec.nexa-code.net (principal) y opcionalmente generadorec.dmarmijosa.com.
 

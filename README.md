@@ -48,8 +48,8 @@ GeneradorEC es una herramienta web completa para generar datos ecuatorianos vál
 
 ### DevOps
 - **Docker** para contenedores
-- **Kubernetes** para orquestación
-- **ArgoCD** para despliegue continuo
+- **GitHub Actions** para CI/CD
+- **GHCR** como registry de imágenes
 
 ## 📚 API Documentation
 
@@ -163,8 +163,8 @@ generadorec/
 │       │   ├── services/
 │       │   └── ...
 │       └── package.json
+├── .github/workflows/    # CI/CD GitHub Actions
 ├── docker/               # Configuraciones Docker
-├── k8s/                  # Manifiestos Kubernetes
 ├── libs/                 # Librerías compartidas
 └── package.json         # Configuración raíz
 \`\`\`
@@ -192,21 +192,40 @@ npm run install:all     # Instalar todas las dependencias
 
 ### Construcción de imágenes
 \`\`\`bash
-# Frontend
-docker build -f docker/frontend.Dockerfile -t generadorec-frontend .
-
 # Backend
-docker build -f docker/backend.Dockerfile -t generadorec-backend .
+docker build -f Dockerfile -t generadorec-backend .
 \`\`\`
 
 ### Docker Compose
 \`\`\`bash
-docker-compose up -d
+DEPLOY_IMAGE=generadorec-backend docker compose up -d
+\`\`\`
+El backend queda disponible en \`http://localhost:3001\`.
+
+## 🤖 CI/CD con GitHub Actions + Docker Compose
+
+El despliegue de backend y base de datos se realiza con GitHub Actions y un runner self-hosted. El workflow construye la imagen, la publica en GHCR y despliega con \`docker compose\` usando el archivo \`docker-compose.yml\`.
+
+### Requisitos
+- Runner self-hosted con Docker y Docker Compose
+- Secrets en GitHub
+
+### Secrets requeridos
+- \`ENV_GENERADOREC_BACKEND\`: contenido completo del \`.env\` que usará el servidor
+
+Ejemplo mínimo de \`.env\` (para referencia):
+\`\`\`bash
+NODE_ENV=production
+PORT=3000
+CORS_ORIGINS=https://generadorec.dmarmijosa.com
+APP_NAME=GeneradorEC Backend
+APP_VERSION=1.0.0
 \`\`\`
 
-## ☸️ Kubernetes & ArgoCD
-
-Los manifiestos de Kubernetes están en la carpeta \`k8s/\` y están configurados para despliegue con ArgoCD.
+### Flujo
+1. Push a \`main\`
+2. GitHub Actions construye y publica la imagen en \`ghcr.io\`
+3. Se genera \`.env\` en el servidor y se ejecuta \`docker compose up -d\`
 
 ## 🤝 Contribuir
 
