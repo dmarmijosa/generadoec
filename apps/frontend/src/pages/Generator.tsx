@@ -250,7 +250,7 @@ const Generator = () => {
                   <div className="flex flex-col sm:flex-row gap-2">
                     <button
                       onClick={copyToClipboard}
-                      className="flex items-center justify-center px-3 py-2 text-xs sm:text-sm text-gray-600 hover:text-gray-800 border border-gray-300 rounded-md hover:bg-gray-50"
+                      className="flex items-center justify-center px-3 py-2 text-xs sm:text-sm text-white hover:text-gray-800 border border-gray-300 rounded-md hover:bg-gray-50"
                     >
                       <Copy size={14} className="mr-1 sm:w-4 sm:h-4" />
                       Copiar

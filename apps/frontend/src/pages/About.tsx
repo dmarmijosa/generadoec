@@ -141,7 +141,7 @@ const About = () => {
               de datos.
             </p>
             <a
-              href={`${environment.apiUrl}/docs`}
+              href="https://api-generadorec.nexa-code.com/docs"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => analytics.viewApiDocs()}
@@ -157,25 +157,25 @@ const About = () => {
             <ul className="space-y-2 text-sm text-blue-100">
               <li>
                 <code className="bg-white/20 px-2 py-1 rounded">
-                  GET /api/generator/quick
+                  GET /generator/quick
                 </code>{" "}
                 - Datos rápidos
               </li>
               <li>
                 <code className="bg-white/20 px-2 py-1 rounded">
-                  POST /api/generator/people
+                  POST /generator/people
                 </code>{" "}
                 - Generar personas
               </li>
               <li>
                 <code className="bg-white/20 px-2 py-1 rounded">
-                  POST /api/generator/companies
+                  POST /generator/companies
                 </code>{" "}
                 - Generar empresas
               </li>
               <li>
                 <code className="bg-white/20 px-2 py-1 rounded">
-                  GET /api/generator/provinces
+                  GET /generator/provinces
                 </code>{" "}
                 - Lista provincias
               </li>
